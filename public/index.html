@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Личный кабинет сотрудника авиакомпании</title>
+    <link rel="stylesheet" href="/index.css">
+    <script src="/index.js" defer></script>
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-content">
+            <div class="brand">Авиакомпания "Летим, но не факт"</div>
+            <div class="account">
+                <img class="account-avatar" src="/images/avatar.png" alt="Фото сотрудника">
+                <div>
+                    <div class="account-title">Летунов Авось Авосьевич</div>
+                    <div class="account-role">Специалист по бронированию неопределенных рейсов</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="workspace">
+        <aside class="sidebar">
+            <nav aria-label="Разделы личного кабинета">
+                <a class="nav-link" href="#main-content" aria-current="page">Рейсы и бронирования</a>
+            </nav>
+        </aside>
+
+        <main id="main-content" class="main-content">
+            <div class="page-header">
+                <h1>Рейсы и бронирования</h1>
+                <div class="actions">
+                    <button id="add-booking" class="secondary" disabled>Добавить бронь</button>
+                    <button id="add-flight">Добавить рейс</button>
+                </div>
+            </div>
+            <p id="notice" role="alert" hidden></p>
+            <div id="flights" class="flight-list"></div>
+
+            <template id="flight-template">
+                <article class="flight-card">
+                    <div class="flight-heading">
+                        <h2 class="flight-destination"></h2>
+                        <div class="flight-actions actions"></div>
+                    </div>
+                    <p class="flight-id"></p>
+                    <dl class="flight-info">
+                        <div>
+                            <dt>Вылет</dt>
+                            <dd class="flight-departure"></dd>
+                        </div>
+                        <div>
+                            <dt>Прибытие</dt>
+                            <dd class="flight-arrival"></dd>
+                        </div>
+                        <div>
+                            <dt>Длительность</dt>
+                            <dd class="flight-duration"></dd>
+                        </div>
+                        <div>
+                            <dt>Самолёт</dt>
+                            <dd class="flight-plane"></dd>
+                        </div>
+                    </dl>
+                    <div class="flight-seats"></div>
+                    <div class="booking-section">
+                        <h3 class="booking-title"></h3>
+                        <ul class="booking-list"></ul>
+                    </div>
+                    <button class="add-booking">Добавить бронь</button>
+                </article>
+            </template>
+
+            <template id="booking-template">
+                <li class="booking-card">
+                    <div class="booking-info">
+                        <h4 class="booking-name"></h4>
+                        <p class="booking-id"></p>
+                    </div>
+                    <div class="booking-actions actions"></div>
+                </li>
+            </template>
+        </main>
+    </div>
+
+    <dialog id="flight-dialog">
+        <form id="flight-form">
+            <h2 id="flight-title"></h2>
+            <label id="flight-id-label" hidden>ID<input id="flight-id" readonly></label>
+            <label>Дата и время вылета<input id="departure" type="datetime-local" required></label>
+            <label>Длительность (минуты)<input id="duration" type="number" min="15" step="1" value="120" required></label>
+            <label>Пункт назначения<input id="destination" required></label>
+            <label>Самолёт<select id="plane" required></select></label>
+            <p class="form-error" id="flight-error" role="alert" hidden></p>
+            <div class="actions">
+                <button type="button" class="secondary" data-close="flight-dialog">Отмена</button>
+                <button type="submit">Сохранить</button>
+            </div>
+        </form>
+    </dialog>
+    <dialog id="booking-dialog">
+        <form id="booking-form">
+            <h2 id="booking-title"></h2>
+            <label id="booking-id-label" hidden>ID<input id="booking-id" readonly></label>
+            <label>ФИО бронирующего<input id="full-name" placeholder="Иванов Иван Иванович" required></label>
+            <p id="booking-source" hidden></p>
+            <label id="booking-flight-static-label" hidden>
+                Рейс
+                <input id="booking-flight-static" readonly>
+            </label>
+            <label id="booking-flight-label">
+                Рейс
+                <select id="booking-flight" required></select>
+            </label>
+            <p class="form-error" id="booking-error" role="alert" hidden></p>
+            <div class="actions">
+                <button type="button" class="secondary" data-close="booking-dialog">Отмена</button>
+                <button type="submit">Сохранить</button>
+            </div>
+        </form>
+    </dialog>
+</body>
+</html>
