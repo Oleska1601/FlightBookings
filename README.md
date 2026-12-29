@@ -26,7 +26,7 @@ node server.js
 Адрес приложения: http://localhost:3000.
 
 
-## REST-like API
+## API
 
 | Метод | URL | Действие |
 |---|---|---|
